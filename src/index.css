@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts already loaded via <head> ── */
+
+:root {
+  --chai-dark:    #321d0a;
+  --chai-brown:   #6e431b;
+  --chai-warm:    #a96e1f;
+  --chai-gold:    #c8892a;
+  --chai-light:   #e5c07b;
+  --cream:        #fdf8f0;
+  --cream-dark:   #f0d9b0;
+  --text-dark:    #1a0f05;
+  --text-muted:   #7a5c3a;
+}
+
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body, body.dark {
+  background-color: #1a0f05;
+  color: #fdf8f0;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--chai-warm); border-radius: 3px; }
+.dark ::-webkit-scrollbar-track { background: #1a0f05; }
+
+/* ── Selection ── */
+::selection { background: var(--chai-gold); color: #fff; }
+
+/* ── Utility classes ── */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+/* ── Scroll animation observer ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── Grain overlay ── */
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+/* ── Gold shimmer button ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.btn-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--chai-warm) 0%,
+    var(--chai-gold) 40%,
+    #f0d9b0 50%,
+    var(--chai-gold) 60%,
+    var(--chai-warm) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Marquee ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 22s linear infinite; }
+
+/* ── Menu card hover lift ── */
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 48px rgba(110, 67, 27, 0.18);
+}
+
+/* ── Dark mode overrides ── */
+.dark .dark-card {
+  background-color: #2a1508;
+  border-color: rgba(200, 137, 42, 0.2);
+}
+
+/* ── WhatsApp float button pulse ── */
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+  50%       { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+}
+.wa-pulse { animation: wa-pulse 2.5s ease-in-out infinite; }
+
+/* ── Hero parallax container ── */
+.hero-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 768px) {
+  .hero-bg { background-attachment: scroll; }
+}
